@@ -1,0 +1,43 @@
+<%@ page isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Books</title>
+</head>
+<body>
+
+    <h2>Library Books</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Book ID</th>
+            <th>Book Name</th>
+            <th>Author Name</th>
+            <th>Category</th>
+            <th>ISBN</th>
+            <th>Publisher</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Published Year</th>
+        </tr>
+
+        <c:forEach var="book" items="${books}">
+            <tr>
+                <td>${book.bookId}</td>
+                <td>${book.bookName}</td>
+                <td>${book.authorName}</td>
+                <td>${book.category}</td>
+                <td>${book.isbn}</td>
+                <td>${book.publisher}</td>
+                <td>${book.price}</td>
+                <td>${book.quantity}</td>
+                <td>${book.publishedYear}</td>
+            </tr>
+        </c:forEach>
+
+    </table>
+
+</body>
+</html>
