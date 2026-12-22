@@ -78,6 +78,12 @@ return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+Au
 		
 		
 	}
+	public List<Library> getBookByISBN(String isbn){
+		String sql="select *from books where isbn Like?";
+return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+isbn +"%");
+		
+		
+	}
 		
 	}
 	

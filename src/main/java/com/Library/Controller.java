@@ -89,5 +89,13 @@ public class Controller {
 		return "author";
 		
 	}
+	@RequestMapping(value="/searchByIsbn",method=RequestMethod.GET)
+	public String SearchByIsbn(@RequestParam("isbn")String isbn, Model model) {
+		List<Library> books=librarydao.getBookByISBN(isbn);
+		model.addAttribute("books", books);
+		model.addAttribute("isbn", isbn);
+		return "isbn";
+		
+	}
 
 }
