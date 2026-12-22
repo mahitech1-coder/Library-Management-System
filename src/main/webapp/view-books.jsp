@@ -11,6 +11,7 @@
     <h2>Library Books</h2>
 
     <table border="1" cellpadding="10">
+     
         <tr>
             <th>Book ID</th>
             <th>Book Name</th>
@@ -21,7 +22,9 @@
             <th>Price</th>
             <th>Quantity</th>
             <th>Published Year</th>
+            <th>Action</th>
         </tr>
+         
 
         <c:forEach var="book" items="${books}">
             <tr>
@@ -34,8 +37,16 @@
                 <td>${book.price}</td>
                 <td>${book.quantity}</td>
                 <td>${book.publishedYear}</td>
+                <!-- Edit Button -->
+                <td>
+                <a href="${pageContext.request.contextPath}/edit-books/${book.bookId}">
+        Edit
+    </a>
+</td>
             </tr>
+           
         </c:forEach>
+       
 
     </table>
 

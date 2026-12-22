@@ -32,6 +32,27 @@ public class LibraryDAO {
 		return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class));
 		
 	}
+	public int updateBook(Library library) {
+
+	    String sql = "UPDATE books SET book_name=?, author_name=?, "
+	            + "category=?, isbn=?, publisher=?, price=?, "
+	            + "quantity=?, published_year=? WHERE book_id=?";
+
+	    return jdbctemplate.update(sql,
+	            library.getBookName(),
+	            library.getAuthorName(),
+	            library.getCategory(),
+	            library.getIsbn(),
+	            library.getPublisher(),
+	            library.getPrice(),
+	            library.getQuantity(),
+	            library.getPublishedYear(),
+	            library.getBookId());
+	}
+	public Library getBookById(int bookId) {
+		String sql="select * from books where book_id=?";
+		return jdbctemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Library.class),bookId);
+	}
 }
 	
 
