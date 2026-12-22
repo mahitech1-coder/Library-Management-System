@@ -43,6 +43,18 @@
         Edit
     </a>
 </td>
+<td>
+    <form action="${pageContext.request.contextPath}/delete"
+          method="post">
+
+        <input type="hidden"
+               name="bookId"
+               value="${book.bookId}">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
             </tr>
            
         </c:forEach>

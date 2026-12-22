@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @org.springframework.stereotype.Controller
 public class Controller {
@@ -26,7 +27,7 @@ public class Controller {
 	}
 
 	@RequestMapping(value = "/add", method = RequestMethod.POST)
-	public String AddDoctor(@ModelAttribute("library") Library library) {
+	public String AddBooks(@ModelAttribute("library") Library library) {
 		librarydao.insert(library);
 		return "redirect:/index";
 
@@ -50,6 +51,11 @@ public class Controller {
 	public String UpdateBook(@ModelAttribute("library") Library library) {
 		librarydao.updateBook(library);
 		return "redirect:/view-books";
+	}
+	@RequestMapping(value="/delete",method=RequestMethod.POST)
+	public String DeleteBook(@RequestParam("bookId") int bookid) {
+		librarydao.deleteBook(bookid);
+		return "redirect:/";
 	}
 
 }

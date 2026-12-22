@@ -53,6 +53,10 @@ public class LibraryDAO {
 		String sql="select * from books where book_id=?";
 		return jdbctemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Library.class),bookId);
 	}
+	public int deleteBook(int bookId) {
+		String sql="DELETE  from books where book_id=?";
+		return jdbctemplate.update(sql,bookId);
+	}
 }
 	
 
