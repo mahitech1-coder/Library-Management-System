@@ -3,6 +3,7 @@ package com.Library;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -95,6 +96,14 @@ public class Controller {
 		model.addAttribute("books", books);
 		model.addAttribute("isbn", isbn);
 		return "isbn";
+		
+	}
+	@RequestMapping(value="/searchBookByPublisher",method=RequestMethod.GET)
+	public String SearchBookByPublisher(@RequestParam("publisher")String publisher, Model model) {
+		List<Library> books=librarydao.getBookByPublisher(publisher);
+		model.addAttribute("books", books);
+		model.addAttribute("publisher", publisher);
+		return "publisher";
 		
 	}
 

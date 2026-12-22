@@ -84,7 +84,12 @@ return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+is
 		
 		
 	}
+	public List<Library> getBookByPublisher(String Publisher){
+		String sql="select *from books where publisher Like?";
+return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+Publisher +"%");
 		
+		
+	}
 	}
 	
 
