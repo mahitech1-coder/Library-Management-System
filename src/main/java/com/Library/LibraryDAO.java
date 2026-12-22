@@ -72,7 +72,14 @@ public class LibraryDAO {
 		
 		
 	}
-}
+	public List<Library> getAuthorByName(String AuthorName){
+		String sql="select *from books where author_name Like?";
+return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+AuthorName +"%");
+		
+		
+	}
+		
+	}
 	
 
 
