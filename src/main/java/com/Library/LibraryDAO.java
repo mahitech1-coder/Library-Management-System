@@ -61,6 +61,11 @@ public class LibraryDAO {
 		String sql="DELETE  from books where book_id=?";
 		return jdbctemplate.update(sql,bookId);
 	}
+	public List<Library> getBookByName(String bookName){
+		String sql="select * from books where book_name Like?";
+		return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+bookName +"%");
+		
+	}
 	
 }
 	

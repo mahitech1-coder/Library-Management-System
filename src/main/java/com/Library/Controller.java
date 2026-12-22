@@ -65,5 +65,11 @@ public class Controller {
 		
 		
 	}
+	@RequestMapping(value="/searchByName",method=RequestMethod.GET)
+	public String searchByName(@RequestParam("bookName") String bookName, Model model) {
+		List<Library>books=librarydao.getBookByName(bookName);
+		model.addAttribute("books", books);
+		return "search-by-name";
+	}
 
 }
