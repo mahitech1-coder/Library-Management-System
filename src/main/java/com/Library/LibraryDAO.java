@@ -66,7 +66,12 @@ public class LibraryDAO {
 		return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+bookName +"%");
 		
 	}
-	
+	public List<Library> getBookByCategory(String category){
+		String sql="select * from books where category Like?";
+		return jdbctemplate.query(sql, new BeanPropertyRowMapper<>(Library.class),"%"+category +"%");
+		
+		
+	}
 }
 	
 
