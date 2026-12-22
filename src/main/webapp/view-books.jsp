@@ -22,7 +22,8 @@
             <th>Price</th>
             <th>Quantity</th>
             <th>Published Year</th>
-            <th>Action</th>
+            <th>Edit</th>
+            <th>Delete</th>
         </tr>
          
 
@@ -61,6 +62,17 @@
        
 
     </table>
+    <h2>Search Book By ID</h2>
+
+<form action="${pageContext.request.contextPath}/searchById"
+      method="get">
+
+    <input type="number" name="bookId"
+           placeholder="Enter Book ID" required>
+
+    <button type="submit">Search</button>
+
+</form>
 
 </body>
 </html>

@@ -4,6 +4,10 @@ import java.util.List;
 
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 public class LibraryDAO {
 	private JdbcTemplate jdbctemplate;
@@ -57,6 +61,7 @@ public class LibraryDAO {
 		String sql="DELETE  from books where book_id=?";
 		return jdbctemplate.update(sql,bookId);
 	}
+	
 }
 	
 

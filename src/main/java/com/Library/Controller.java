@@ -57,5 +57,13 @@ public class Controller {
 		librarydao.deleteBook(bookid);
 		return "redirect:/";
 	}
+	@RequestMapping(value="/searchById",method=RequestMethod.GET)
+	public String searchById(@RequestParam("bookId")int bookId, Model model) {
+		Library library=librarydao.getBookById(bookId);
+		model.addAttribute("library", library);
+		return "search-result";
+		
+		
+	}
 
 }
