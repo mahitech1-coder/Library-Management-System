@@ -9,6 +9,9 @@
 <body>
 
     <h2>Library Books</h2>
+    <c:if test="${not empty errorMessage}">
+    <p style="color:red;">${errorMessage}</p>
+</c:if>
 
     <table border="1" cellpadding="10">
      

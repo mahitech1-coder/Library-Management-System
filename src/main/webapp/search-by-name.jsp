@@ -19,6 +19,15 @@
     </form>
 
     <h3>Search Results</h3>
+    <c:if test="${not empty message}">
+    <h3 style="color:red;">
+        ${message}
+    </h3>
+</c:if>
+<c:if test="${not empty books}">
+    <table border="1">
+        <!-- Keep your existing table headings and c:forEach here -->
+    
 
     <table border="1">
         <tr>
@@ -47,6 +56,8 @@
             </tr>
         </c:forEach>
     </table>
+    </table>
+</c:if>
 
     <br>
     <a href="${pageContext.request.contextPath}/index">Back to Book List</a>

@@ -8,6 +8,10 @@
 <body>
 
     <h2>Update Book Details</h2>
+    <c:if test="${not empty errorMessage}">
+    <p style="color:red;">${errorMessage}</p>
+</c:if>
+    
 
     <form action="${pageContext.request.contextPath}/update"
           method="post">

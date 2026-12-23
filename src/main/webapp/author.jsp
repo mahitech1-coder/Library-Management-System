@@ -22,6 +22,14 @@
     </form>
 
     <h3>Search Results for: ${authorName}</h3>
+    <c:if test="${not empty message}">
+    <h3 style="color:red;">
+        ${message}
+    </h3>
+</c:if>
+<c:if test="${not empty books}">
+    <!-- Keep your existing table and c:forEach here -->
+
 
     <table border="1">
         <tr>
@@ -50,6 +58,7 @@
             </tr>
         </c:forEach>
     </table>
+    </c:if>
 
     <br>
 

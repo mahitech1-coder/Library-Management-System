@@ -1,7 +1,8 @@
 <%@ page language="java"
  contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-    <%@ page isELIgnored="false" %>
+<%@ page isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
@@ -68,6 +69,9 @@
 <div class="container">
 
     <h2>Add New Book</h2>
+    <c:if test="${not empty errorMessage}">
+    <p style="color:red;">${errorMessage}</p>
+</c:if>
 
      <form action="${pageContext.request.contextPath}/add" method="post">
 
